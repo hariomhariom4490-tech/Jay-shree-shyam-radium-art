@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>जय श्री श्याम रेडियम आर्ट</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f4f4f4;color:#171717}
+header{background:linear-gradient(135deg,#171717,#4b160d);color:#fff;text-align:center;padding:24px 14px}
+header h1{margin:0;font-size:24px}header p{margin:7px 0 0;color:#ffd9a1}
+main{max-width:850px;margin:auto;padding:16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:10px;padding:12px 14px;background:#8c1c13;color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#222}button.active{background:#c58b28;color:#171717}
+.panel{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000d}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.tile{min-height:90px;background:#222;color:white;border-radius:12px;padding:15px;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px}
+.tile span{font-size:24px}.tile small{font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:7px 0;font-size:16px}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.media{border:1px solid #ddd;border-radius:12px;overflow:hidden;background:#fff}
+.media img,.media video{width:100%;display:block;max-height:230px;object-fit:contain;background:#eee}
+.media p{margin:8px;font-size:14px;word-break:break-word}
+.note{font-size:13px;color:#655b50;line-height:1.5}.hidden{display:none}
+footer{text-align:center;padding:20px;color:#555;font-size:13px}
+</style></head>
+<body>
+<header><h1>जय श्री श्याम रेडियम आर्ट</h1><p>कार • बाइक • ट्रक रेडियम स्टिकर | कस्टम नाम स्टिकर | लेमिनेशन</p></header>
+<main>
+<section class="panel"><h2>हमारे काम की फोटो / वीडियो</h2><div class="tiles" id="categories">
+<button class="tile active" data-cat="कार रेडियम स्टिकर"><span>🚗</span><small>कार रेडियम स्टिकर</small></button>
+<button class="tile" data-cat="बाइक रेडियम स्टिकर"><span>🏍️</span><small>बाइक रेडियम स्टिकर</small></button>
+<button class="tile" data-cat="ट्रक रेडियम स्टिकर"><span>🚚</span><small>ट्रक रेडियम स्टिकर</small></button>
+<button class="tile" data-cat="कस्टम नाम स्टिकर"><span>✨</span><small>कस्टम नाम स्टिकर</small></button>
+<button class="tile" data-cat="नेम प्लेट"><span>🪧</span><small>नेम प्लेट</small></button>
+<button class="tile" data-cat="लेमिनेशन"><span>🛡️</span><small>लेमिनेशन</small></button>
+</div></section>
+<section class="panel"><h2 id="galleryTitle">कार रेडियम स्टिकर</h2><div id="gallery"></div><p id="empty" class="note">इस श्रेणी में अभी फोटो/वीडियो नहीं जोड़े गए हैं।</p></section>
+<section class="panel"><h2>मालिक का पैनल — फोटो/वीडियो जोड़ें</h2>
+<p class="note">इस डेमो में चुनी हुई फाइलें इसी मोबाइल/ब्राउज़र में दिखाई देंगी। सभी ग्राहकों के मोबाइल पर दिखाने के लिए अगला चरण ऑनलाइन स्टोरेज और सुरक्षित मालिक लॉगिन जोड़ना है।</p>
+<label>श्रेणी चुनें</label><select id="uploadCat">
+<option>कार रेडियम स्टिकर</option><option>बाइक रेडियम स्टिकर</option><option>ट्रक रेडियम स्टिकर</option><option>कस्टम नाम स्टिकर</option><option>नेम प्लेट</option><option>लेमिनेशन</option>
+</select>
+<label>फोटो या वीडियो चुनें</label><input id="files" type="file" accept="image/*,video/*" multiple>
+<label>काम का नाम (वैकल्पिक)</label><input id="caption" placeholder="जैसे: कार पर कस्टम स्टिकर">
+<div class="actions"><button id="add">चुनी हुई फाइलें दिखाएँ</button><button class="secondary" id="clear">इस ब्राउज़र का डेमो डेटा हटाएँ</button></div>
+</section>
+<section class="panel"><h2>संपर्क</h2><p>जामली रोड, रायपुरिया</p><p>दुकान: जय श्री श्याम रेडियम आर्ट</p><p class="note">यह demo sample है; इसमें फोन नंबर सार्वजनिक नहीं किया गया है।</p></section>
+</main><footer>जय श्री श्याम 🙏</footer>
+<script>
+const cats=[...document.querySelectorAll('[data-cat]')], gallery=document.getElementById('gallery'), empty=document.getElementById('empty');
+let selected='कार रेडियम स्टिकर', items=[];
+function render(){document.getElementById('galleryTitle').textContent=selected;gallery.innerHTML='';let shown=items.filter(x=>x.cat===selected);empty.style.display=shown.length?'none':'block';shown.forEach(x=>{let card=document.createElement('div');card.className='media';let el=x.type.startsWith('video/')?document.createElement('video'):document.createElement('img');el.src=x.url;if(el.tagName==='VIDEO')el.controls=true;card.appendChild(el);let p=document.createElement('p');p.textContent=x.caption||x.name;card.appendChild(p);gallery.appendChild(card)})}
+cats.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.cat;cats.forEach(c=>c.classList.toggle('active',c===b));render()}));
+document.getElementById('uploadCat').addEventListener('change',e=>{selected=e.target.value;cats.forEach(c=>c.classList.toggle('active',c.dataset.cat===selected));render()});
+document.getElementById('add').addEventListener('click',()=>{let fs=[...document.getElementById('files').files];if(!fs.length){alert('पहले फोटो या वीडियो चुनें।');return}let cat=document.getElementById('uploadCat').value, caption=document.getElementById('caption').value.trim();fs.forEach(f=>items.push({cat,type:f.type,url:URL.createObjectURL(f),name:f.name,caption}));selected=cat;cats.forEach(c=>c.classList.toggle('active',c.dataset.cat===selected));render();document.getElementById('files').value='';alert('फाइलें इस ब्राउज़र के डेमो में दिखाई गई हैं। ऑनलाइन सबको दिखाने के लिए cloud सेटअप बाकी है।')});
+document.getElementById('clear').addEventListener('click',()=>{items.forEach(x=>URL.revokeObjectURL(x.url));items=[];render()});
+render();
+</script></body></html>
